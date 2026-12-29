@@ -11,12 +11,26 @@ A modded Skyrim installation. Adapt paths and version-specific notes to your Sky
 
 ## Key Paths
 
-- **Game root**: `{{GAME_ROOT}}/`
-- **User INI configs**: `{{CONFIG_DIR}}/` (Skyrim.ini, SkyrimPrefs.ini; VR: SkyrimVR.ini)
-- **Load order**: `{{LOADORDER_DIR}}/loadorder.txt` and `plugins.txt`
-- **SKSE plugins**: `Data/SKSE/Plugins/`
-- **Mod data**: `Data/` (ESPs, BSAs, meshes, textures, scripts)
-{{MOD_MANAGER_PATHS}}
+- **Game root**: `D:/Games/iniRePather-Skyrim/StockGame/` (Skyrim SE 1.5.97, Steam)
+- **User INI configs**: `D:/Games/iniRePather-Skyrim/profiles/JueLun V7.1/` (Skyrim.ini, SkyrimPrefs.ini; MO2 profile-specific INIs)
+- **Load order**: `D:/Games/iniRePather-Skyrim/profiles/JueLun V7.1/loadorder.txt` and `plugins.txt`
+- **SKSE plugins**: `Data/SKSE/Plugins/` (virtual Data; real files live in each MO2 mod folder or `StockGame/Data/SKSE/Plugins/`)
+- **Mod data**: `Data/` (ESPs, BSAs, meshes, textures, scripts) — stock game files only on disk
+- **Toolkit root**: `D:/Modding/skyrim-ai-assistant-toolkit/` (kept outside the game folder; `setup.sh` was NOT used because it requires toolkit files inside `StockGame`. Do not re-run `setup.sh` from here: it overwrites `SKYRIM_GAME_ROOT` and `AGENTS.md` with the toolkit path.)
+- **Mod manager**: **Mod Organizer 2** — active instance `D:/Modding/MO2/`, base_directory `D:/Games/iniRePather-Skyrim/`, profile `JueLun V7.1`
+- **MO2 mods**: `D:/Games/iniRePather-Skyrim/mods/<mod-name>/` — the REAL location of every installed mod's files
+- **MO2 overwrite**: `D:/Games/iniRePather-Skyrim/overwrite/` — catches files written to Data/ during a session
+- **MO2 profile**: `D:/Games/iniRePather-Skyrim/profiles/JueLun V7.1/` — this profile's INIs, `loadorder.txt`, `plugins.txt`, `saves/` (LocalSaves=true)
+
+> **MO2 has no real `Data/` folder.** It builds a *virtual* one at launch by merging the stock
+> game folder, each enabled mod's folder, and `overwrite/`. For load-order-aware record and asset
+> questions, prefer the already-connected **houseCARL MCP** and **Concord MCP** tools (bound to this
+> MO2 instance/profile) over running bare xelib outside MO2's virtual filesystem.
+>
+> **Hana hook caveat**: Claude Code / Codex skyguard hooks are not active in Hana. Treat the Safety
+> Rules below as binding policy anyway, and check risky shell actions with
+> `python tools/agent-harness.py check --preview` before executing. Never run non-preview `check` or
+> `save_vault.py` background start unless the user explicitly opts into the save vault watcher.
 
 ## Installed Modding Tools
 
