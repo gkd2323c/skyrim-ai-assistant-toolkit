@@ -23,14 +23,18 @@ A modded Skyrim installation. Adapt paths and version-specific notes to your Sky
 - **MO2 profile**: `D:/Games/iniRePather-Skyrim/profiles/JueLun V7.1/` — this profile's INIs, `loadorder.txt`, `plugins.txt`, `saves/` (LocalSaves=true)
 
 > **MO2 has no real `Data/` folder.** It builds a *virtual* one at launch by merging the stock
-> game folder, each enabled mod's folder, and `overwrite/`. For load-order-aware record and asset
-> questions, prefer the already-connected **houseCARL MCP** and **Concord MCP** tools (bound to this
-> MO2 instance/profile) over running bare xelib outside MO2's virtual filesystem.
+> game folder, each enabled mod's folder, and `overwrite/`. Toolkit scripts and wrappers read
+> `skyrim-paths.env` (game root, `SKYRIM_MO2_MODS`, `SKYRIM_MO2_OVERWRITE`, profile load order)
+> and run from the toolkit root `D:/Modding/skyrim-ai-assistant-toolkit`.
 >
-> **Hana hook caveat**: Claude Code / Codex skyguard hooks are not active in Hana. Treat the Safety
-> Rules below as binding policy anyway, and check risky shell actions with
-> `python tools/agent-harness.py check --preview` before executing. Never run non-preview `check` or
-> `save_vault.py` background start unless the user explicitly opts into the save vault watcher.
+> **Hana session startup & tool rules**: on a Skyrim task, first read `KNOWLEDGEBASE.local.md`
+> sections `## My preferences` and `## Hana 适配流程`. Missing toolkit tools are installed on
+> demand per `docs/installing-tools.md` (pinned versions, SHA-256 checks, user approval for each
+> item, official Verify after install); do not silently substitute another tool or MCP.
+> Claude Code / Codex skyguard hooks are not active in Hana: treat the Safety Rules below as
+> binding policy and check risky shell actions with `python tools/agent-harness.py check --preview`.
+> Never run non-preview `check` or `save_vault.py` background start unless the user explicitly
+> opts into the save vault watcher.
 
 ## Installed Modding Tools
 
